@@ -1450,6 +1450,15 @@ body {
 .footer-bottom-links a:hover,.footer-bottom-links button:hover {
   color: var(--color-gold);
 }
+.footer-sra-link {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: rgb(201 168 76 / 60%);
+  text-underline-offset: 3px;
+}
+.footer-sra-link:hover {
+  color: var(--color-gold);
+}
 .footer-legal {
   margin-top: 25px;
   font-size: 9px;
@@ -1463,6 +1472,10 @@ body {
   }
   .footer-services {
     grid-column: 1/-1;
+  }
+  /* The SRA line is long; let the row wrap rather than squeeze every item. */
+  .footer-bottom {
+    flex-wrap: wrap;
   }
 }
 @media (max-width: 639px) {

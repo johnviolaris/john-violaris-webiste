@@ -117,15 +117,20 @@ export async function ArticlePageContent({ article, articles, services, config, 
           )}
           {/*
             Who wrote it and how current it is (REQ-063): legal guidance is
-            judged on both. The name links to the About page, which says who
-            John is; the date is the article's last save, the same value as
-            `dateModified` in the markup above. "Updated", not "Reviewed": a
-            save proves the article changed, not that the law was re-checked.
+            judged on both. John writes and reviews every article (confirmed
+            by him, 19 December 2026); the name links to the About page, which
+            says who he is. The date is the article's last save, the same value
+            as `dateModified` in the markup above. It stays "Updated", not
+            "Last reviewed": a save proves the article changed, not that the law
+            was re-checked on that day.
           */}
           <div className="article-meta">
-            <Link href="/about" rel="author" className="article-byline">
-              {config.name}
-            </Link>
+            <span>
+              Written and reviewed by{" "}
+              <Link href="/about" rel="author" className="article-byline">
+                {config.name}
+              </Link>
+            </span>
             <span>{config.role}</span>
             {lastModified ? (
               <span>

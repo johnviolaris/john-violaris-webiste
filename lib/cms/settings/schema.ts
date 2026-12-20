@@ -170,7 +170,7 @@ export const settingGroups: SettingGroup[] = [
         key: "sraNumber",
         label: "SRA number",
         maxLength: 40,
-        hint: "Printed in the footer once set. Left blank, no number is shown — none is ever invented.",
+        hint: "John’s individual SRA number. Printed in the footer as “Registered with the SRA as Ioannis Violaris, SRA ID …”, linked to his SRA record. Left blank, the line is left out — no number is ever invented.",
         seo: "Given to Google as John’s regulatory identifier. A verifiable credential is one of the strongest trust signals a legal site can have, so set it as soon as it is confirmed.",
       },
       {

@@ -4,7 +4,12 @@ import { CookieSettingsButton } from "@/components/layout/analytics";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/layout/logo";
 import type { Service } from "@/lib/content/services";
-import { footerNav, type SiteConfig } from "@/lib/site-config";
+import {
+  footerNav,
+  sraRegisteredName,
+  sraRegisterUrl,
+  type SiteConfig,
+} from "@/lib/site-config";
 
 export function SiteFooter({
   config,
@@ -65,12 +70,21 @@ export function SiteFooter({
             © {new Date().getFullYear()} John Violaris. All rights reserved.
           </p>
           <span>
-            {[
-              config.qualifiedYear && `Qualified since ${config.qualifiedYear}`,
-              config.sraNumber && `SRA no. ${config.sraNumber}`,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
+            {config.qualifiedYear
+              ? `Qualified since ${config.qualifiedYear}`
+              : null}
+            {config.qualifiedYear && config.sraNumber ? " · " : null}
+            {config.sraNumber ? (
+              <>
+                Registered with the SRA as {sraRegisteredName},{" "}
+                <a
+                  className="footer-sra-link"
+                  href={sraRegisterUrl(config.sraNumber)}
+                >
+                  SRA ID {config.sraNumber}
+                </a>
+              </>
+            ) : null}
           </span>
           <nav className="footer-bottom-links" aria-label="Legal">
             <Link href="/privacy">Privacy notice</Link>

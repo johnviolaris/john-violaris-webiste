@@ -122,6 +122,23 @@ export const siteSettingsDefaults: SiteSettings = {
   openingHours: "", practiceDetailsReviewedAt: "",
 };
 
+/**
+ * The name on John's SRA record. The register lists him as Ioannis Violaris,
+ * so the footer's SRA line names him that way to let a reader match the
+ * number to the record (John's request, 19 December 2026).
+ */
+export const sraRegisteredName = "Ioannis Violaris";
+
+/** John's record on the SRA register, in the form the register itself links. */
+export function sraRegisterUrl(sraNumber: string): string {
+  const params = new URLSearchParams({
+    firstName: sraRegisteredName.split(" ")[0],
+    lastName: "",
+    sraNumber,
+  });
+  return `https://www.sra.org.uk/consumers/register/person/?${params}`;
+}
+
 // ---------------------------------------------------------------------------
 // What is not
 // ---------------------------------------------------------------------------
