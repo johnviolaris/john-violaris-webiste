@@ -42,9 +42,12 @@ export async function generateMetadata(): Promise<Metadata> {
       "John Violaris is a criminal defence solicitor specialising in motoring offences and police station representation across England and Wales. You deal directly with John.",
     applicationName: config.name,
     authors: [{ name: config.name }],
+    // The query string versions the icon: browsers keep favicons in a cache of
+    // their own and only fetch a new one when the address changes, so bump it
+    // whenever public/favicon.svg is redrawn (v=2: the "J" became "JV").
     icons: {
-      icon: [{ url: "/favicon.svg", type: "image/svg+xml", sizes: "any" }],
-      shortcut: ["/favicon.svg"],
+      icon: [{ url: "/favicon.svg?v=2", type: "image/svg+xml", sizes: "any" }],
+      shortcut: ["/favicon.svg?v=2"],
     },
     openGraph: {
       type: "website",
